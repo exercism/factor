@@ -58,7 +58,7 @@ verify_exercise() {
 
     rm -rf "${tmp_dir}" 2>/dev/null || true
     mkdir -p "${tmp_dir}"
-    cp -r "${dir}/." "${tmp_dir}"
+    cp -R "${dir}/." "${tmp_dir}"
     local rc=0
     (
         cd "${tmp_dir}"

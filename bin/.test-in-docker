@@ -10,7 +10,7 @@ for slug in $all_slugs; do
   local_exit_code=0
 
   rm -rf /tmp/solution
-  cp -r "/exercises/practice/${slug}" /tmp/solution
+  cp -R "/exercises/practice/${slug}" /tmp/solution
 
   # Integration test: Check if the example solution passes the tests
   # as run by the factor-test-runner similiarly to a student submitting
