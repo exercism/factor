@@ -8,7 +8,7 @@ Positions on the field are measured from the middle of the pitch: `x` metres str
 ## 1. Rope for the boundary
 
 The boundary is a circle round the middle of the pitch.
-Define `boundary-length`, taking the radius and returning the length of rope it takes, which is 2 × π × the radius.
+Define `boundary-length`, taking the radius (in metres) and returning the length of rope it takes, which is 2 × π × the radius.
 
 ```factor
 70.0 boundary-length .
