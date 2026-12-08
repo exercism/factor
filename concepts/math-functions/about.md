@@ -1,9 +1,7 @@
 # About
 
-The usual mathematical functions live in
-[`math.functions`][math.functions], with the constants in
-[`math.constants`][math.constants] and a few more float-only words in
-[`math.libm`][math.libm]. Each takes its inputs from the stack:
+The usual mathematical functions live in [`math.functions`][math.functions], with the constants in [`math.constants`][math.constants] and a few more float-only words in [`math.libm`][math.libm].
+Each takes its inputs from the stack:
 
 ```factor
 USING: kernel math math.constants math.functions math.libm prettyprint ;
@@ -37,13 +35,12 @@ USING: kernel math math.constants math.functions math.libm prettyprint ;
 | `deg>rad` | `( x -- y )` | degrees converted to radians |
 | `rad>deg` | `( x -- y )` | radians converted to degrees |
 
-Every angle is in **radians**: a whole turn is 2π, not 360. Convert at
-the edges and work in radians in between.
+Every angle is in **radians**: a whole turn is 2π, not 360.
+Convert at the edges and work in radians in between.
 
-`fatan2` (from `math.libm`) is better than `atan` for finding a
-direction. `1 1 / atan` cannot tell (1, 1) from (−1, −1), since both
-divide to `1`, and it fails when `x` is zero. `fatan2` looks at both
-signs and answers anywhere from −π to π:
+`fatan2` (from `math.libm`) is better than `atan` for finding a direction.
+`1 1 / atan` cannot tell (1, 1) from (−1, −1), since both divide to `1`, and it fails when `x` is zero.
+`fatan2` looks at both signs and answers anywhere from −π to π:
 
 ```factor
 1 1 / atan rad>deg .          ! => 45.0
@@ -63,16 +60,13 @@ signs and answers anywhere from −π to π:
 
 `e^` and `log` undo each other, as do `10^` and `log10`.
 
-Something that shrinks by the same fraction each step follows
-`start * e^(-rate * t)`. The time it takes to fall from `start` to
-`level` is `log(start / level) / rate`.
+Something that shrinks by the same fraction each step follows `start * e^(-rate * t)`.
+The time it takes to fall from `start` to `level` is `log(start / level) / rate`.
 
 ## When there is no real answer
 
-None of these words throw an error for an awkward input. The square
-root or logarithm of a negative number gives a **complex** result,
-which prints with a `C{ ... }` around it rather than as a plain
-number:
+None of these words throw an error for an awkward input.
+The square root or logarithm of a negative number gives a **complex** result, which prints with a `C{ ... }` around it rather than as a plain number:
 
 ```factor
 -1 sqrt .     ! => C{ 0.0 1.0 }
@@ -80,15 +74,13 @@ number:
 0.0 log .     ! => -1/0.
 ```
 
-`-1/0.` is negative infinity. Check an argument before the call when a
-bad one is possible. A complex number or an infinity found three
-calculations later is hard to trace back.
+`-1/0.` is negative infinity.
+Check an argument before the call when a bad one is possible.
+A complex number or an infinity found three calculations later is hard to trace back.
 
 ## Rounding is approximate here too
 
-These words answer the nearest float, not the exact value, so compare
-results with a tolerance using `~ ( x y epsilon -- ? )`, never with
-`=`:
+These words answer the nearest float, not the exact value, so compare results with a tolerance using `~ ( x y epsilon -- ? )`, never with `=`:
 
 ```factor
 pi 6 / sin .             ! => 0.49999999999999994
